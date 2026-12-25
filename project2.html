@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="clock"></h1>
+    <h2 id="date"></h2>
+    <h2 id="date2"></h2>
+</body>
+<script>
+    const clock = document.querySelector("#clock");
+    const dateEle = document.querySelector("#date");
+    const dateElement = document.querySelector("#date2");
+    setInterval(function() {
+        const date = new Date();
+        clock.textContent = date.toLocaleTimeString();
+        dateEle.textContent = date.toLocaleDateString('en-GB', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        dateElement.textContent = date.toLocaleDateString('en-GB')
+    }, 1000);
+</script>
+</html>
