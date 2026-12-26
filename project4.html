@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</body>
+<script>
+    let timer;
+    let count = 0;
+    function startTimer() {
+        if (timer) return;
+        timer = setInterval(function() {
+            count++;
+            
+        }, 1000);
+    }
+    function stopTimer() {
+        console.log(count);
+        clearInterval(timer);
+        timer = null;
+    }
+    document.getElementById("start").addEventListener("click", startTimer);
+    document.getElementById("stop").addEventListener("click", stopTimer);
+</script>
+</html>
